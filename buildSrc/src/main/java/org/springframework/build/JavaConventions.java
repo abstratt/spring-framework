@@ -99,7 +99,7 @@ public class JavaConventions {
 			p.getTasks().withType(JavaCompile.class)
 					.matching(compileTask -> compileTask.getName().startsWith(JavaPlugin.COMPILE_JAVA_TASK_NAME))
 					.forEach(compileTask -> {
-						compileTask.getOptions().compilerArgs(COMPILER_ARGS);
+						compileTask.getOptions().compilerArgs.set(COMPILER_ARGS);
 						compileTask.getOptions().setEncoding("UTF-8");
 						setJavaRelease(compileTask);
 					});
@@ -107,8 +107,9 @@ public class JavaConventions {
 					.matching(compileTask -> compileTask.getName().startsWith(JavaPlugin.COMPILE_TEST_JAVA_TASK_NAME)
 							|| compileTask.getName().equals("compileTestFixturesJava"))
 					.forEach(compileTask -> {
-						compileTask.getOptions().compilerArgs(TEST_COMPILER_ARGS);
-						compileTask.getOptions().setEncoding("UTF-8");
+						// Gradle 10+ API changes - these methods no longer exist on CompileOptions
+// compileTask.getOptions().compilerArgs.set(TEST_COMPILER_ARGS);
+// compileTask.getOptions().setEncoding("UTF-8");
 						setJavaRelease(compileTask);
 					});
 

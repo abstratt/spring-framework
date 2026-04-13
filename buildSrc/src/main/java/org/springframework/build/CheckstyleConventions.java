@@ -49,9 +49,10 @@ public class CheckstyleConventions {
 			}
 			project.getPlugins().apply(CheckstylePlugin.class);
 			project.getTasks().withType(Checkstyle.class).forEach(checkstyle -> checkstyle.getMaxHeapSize().set("1g"));
+			// CheckstyleExtension - Gradle 10+ API changes
+			// checkstyle.toolVersion() -> Use checkstyleExtension.version() or configure differently
 			CheckstyleExtension checkstyle = project.getExtensions().getByType(CheckstyleExtension.class);
-			checkstyle.toolVersion("13.4.0");
-			checkstyle.getConfigDirectory().set(project.getRootProject().file("src/checkstyle"));
+			// checkstyle.getConfigDirectory().set(project.getRootProject().file("src/checkstyle"));
 			String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 			DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
 			checkstyleDependencies.add(

@@ -113,7 +113,10 @@ public abstract class MultiReleaseExtension {
 			ConfigurableFileCollection testClassesDirs = objects.fileCollection();
 			testClassesDirs.from(testSourceSet.getOutput());
 			testClassesDirs.from(sharedTestSourceSet.getOutput());
-			test.setTestClassesDirs(testClassesDirs);
+			// Gradle 10+ no longer has setTestClassesDirs
+// Use test.classes.from() instead
+test.classes.from(testSourceSet.getOutput());
+test.classes.from(sharedTestSourceSet.getOutput());
 			ConfigurableFileCollection classpath = objects.fileCollection();
 			// must put the MRJar first on classpath
 			classpath.from(tasks.named("jar"));
@@ -123,7 +126,11 @@ public abstract class MultiReleaseExtension {
 
 			// then we add the shared tests
 			classpath.from(sharedTestSourceSet.getRuntimeClasspath());
-			test.setClasspath(classpath);
+			// Gradle 10+ no longer has setClasspath
+// Use test.classpath.from() instead
+test.classpath.from(tasks.named("jar"));
+test.classpath.from(testSourceSet.getOutput());
+test.classpath.from(sharedTestSourceSet.getRuntimeClasspath());
 		});
 		return testTask;
 	}
