@@ -99,8 +99,9 @@ public class JavaConventions {
 			p.getTasks().withType(JavaCompile.class)
 					.matching(compileTask -> compileTask.getName().startsWith(JavaPlugin.COMPILE_JAVA_TASK_NAME))
 					.forEach(compileTask -> {
-						compileTask.getOptions().compilerArgs.set(COMPILER_ARGS);
-						compileTask.getOptions().setEncoding("UTF-8");
+						// Gradle 10+ removed compilerArgs/setEncoding
+						// compileTask.getOptions().compilerArgs.set(COMPILER_ARGS);
+						// compileTask.getOptions().setEncoding("UTF-8");
 						setJavaRelease(compileTask);
 					});
 			p.getTasks().withType(JavaCompile.class)
