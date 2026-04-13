@@ -137,7 +137,7 @@ test {
 
 	// Ensure that BlockHound tests run on JDK 13+. For details, see:
 	// https://github.com/reactor/BlockHound/issues/33
-	jvmArgs += [
+	jvmArgs.add(
 		"-XX:+AllowRedefinitionToAddDeleteMethods"
 	]
 }
