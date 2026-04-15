@@ -54,6 +54,21 @@ tasks.withType(KotlinCompilationTask.class).configureEach {
 	)
 }
 
+// spring-aspects disabled in settings.gradle — exclude the two doc snippets
+// that import org.springframework.context.annotation.aspectj.EnableSpringConfigured
+// (which lives in spring-aspects). The other @aspectj doc examples use the
+// third-party org.aspectj:aspectjweaver types and compile fine.
+sourceSets {
+	main {
+		java {
+			exclude "org/springframework/docs/core/aop/aopatconfigurable/**"
+		}
+	}
+}
+tasks.named('compileKotlin') {
+	exclude "org/springframework/docs/core/aop/aopatconfigurable/**"
+}
+
 dependencies {
 	// implementation(project(":spring-aspects"))  // disabled — see settings.gradle
 	implementation(project(":spring-context"))

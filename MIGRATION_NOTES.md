@@ -50,5 +50,12 @@ abstract method and aborts class generation.
   from `framework-docs/framework-docs.gradle`.
 - Removed the `springAspectsOutput` classpath contribution to the
   aggregated javadoc task in `framework-api/framework-api.gradle`.
+- Excluded `org/springframework/docs/core/aop/aopatconfigurable/**`
+  from the `framework-docs` `main` source set (Java + Kotlin). Those
+  two `ApplicationConfiguration` doc snippets import
+  `org.springframework.context.annotation.aspectj.EnableSpringConfigured`,
+  which lives in `spring-aspects`. The other `@aspectj` doc examples
+  depend only on the third-party `org.aspectj:aspectjweaver` types
+  (already a declared dependency) and still compile.
 
 Re-include once the freefair plugin ships a Gradle-10-compatible release.
