@@ -137,9 +137,8 @@ test {
 
 	// Ensure that BlockHound tests run on JDK 13+. For details, see:
 	// https://github.com/reactor/BlockHound/issues/33
-	jvmArgs += [
-		"-XX:+AllowRedefinitionToAddDeleteMethods"
-	]
+	// jvmArgs is now a ListProperty in Gradle 10 — use .add() instead of += operator
+	jvmArgs.add("-XX:+AllowRedefinitionToAddDeleteMethods")
 }
 
 sourcesJar {
