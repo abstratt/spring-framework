@@ -4,40 +4,32 @@ apply plugin: 'org.springframework.build.optional-dependencies'
 // Uncomment the following for Shadow support in the jmhJar block.
 // Currently commented out due to ZipException: archive is not a ZIP archive
 // apply plugin: 'io.github.goooler.shadow'
-apply plugin: 'me.champeau.jmh'
+// apply plugin: 'me.champeau.jmh'
 apply from: "$rootDir/gradle/publications.gradle"
 apply plugin: "io.spring.nullability"
 
 dependencies {
-	jmh 'org.openjdk.jmh:jmh-core:1.37'
-	jmh 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
-	jmh 'org.openjdk.jmh:jmh-generator-bytecode:1.37'
-	jmh 'net.sf.jopt-simple:jopt-simple'
+	// jmh 'org.openjdk.jmh:jmh-core:1.37'
+	// jmh 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+	// jmh 'org.openjdk.jmh:jmh-generator-bytecode:1.37'
+	// jmh 'net.sf.jopt-simple:jopt-simple'
 }
 
-jmh {
-	duplicateClassesStrategy = DuplicatesStrategy.EXCLUDE
-}
-
-tasks.findByName("processJmhResources").configure {
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-}
-
-jmhJar {
-	// Uncomment the following for Shadow's Transformer support.
-	// mergeServiceFiles()
-	// append('META-INF/spring.handlers')
-	// append('META-INF/spring.schemas')
-	// append('META-INF/spring.tooling')
-	exclude 'LICENSE'
-	exclude 'THIRD-PARTY'
-	exclude 'META-INF/license.txt'
-	exclude 'META-INF/notice.txt'
-	exclude 'META-INF/DEPENDENCIES'
-	exclude 'META-INF/LICENSE*'
-	exclude 'META-INF/NOTICE'
-	exclude 'META-INF/THIRD-PARTY'
-}
+// jmh {
+// 	duplicateClassesStrategy = DuplicatesStrategy.EXCLUDE
+// }
+//
+// tasks.findByName("processJmhResources").configure {
+// 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+// }
+//
+// jmhJar {
+// 	// Uncomment the following for Shadow's Transformer support.
+// 	// mergeServiceFiles()
+// 	// append('META-INF/spring.handlers')
+// 	// append('META-INF/spring.schemas')
+// 	// append('META-INF/spring.tooling')
+// }
 
 jar {
 	manifest.attributes["Implementation-Title"] = project.name

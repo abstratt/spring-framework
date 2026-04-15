@@ -99,16 +99,16 @@ public class JavaConventions {
 			p.getTasks().withType(JavaCompile.class)
 					.matching(compileTask -> compileTask.getName().startsWith(JavaPlugin.COMPILE_JAVA_TASK_NAME))
 					.forEach(compileTask -> {
-						compileTask.getOptions().setCompilerArgs(COMPILER_ARGS);
-						compileTask.getOptions().setEncoding("UTF-8");
+						compileTask.getOptions().getCompilerArgs().set(COMPILER_ARGS);
+						compileTask.getOptions().getEncoding().set("UTF-8");
 						setJavaRelease(compileTask);
 					});
 			p.getTasks().withType(JavaCompile.class)
 					.matching(compileTask -> compileTask.getName().startsWith(JavaPlugin.COMPILE_TEST_JAVA_TASK_NAME)
 							|| compileTask.getName().equals("compileTestFixturesJava"))
 					.forEach(compileTask -> {
-						compileTask.getOptions().setCompilerArgs(TEST_COMPILER_ARGS);
-						compileTask.getOptions().setEncoding("UTF-8");
+						compileTask.getOptions().getCompilerArgs().set(TEST_COMPILER_ARGS);
+						compileTask.getOptions().getEncoding().set("UTF-8");
 						setJavaRelease(compileTask);
 					});
 

@@ -65,7 +65,7 @@ class TestConventions {
 			}
 		});
 		test.include("**/*Tests.class", "**/*Test.class");
-		test.setSystemProperties(Map.of(
+		test.systemProperties(Map.of(
 				"java.awt.headless", "true",
 				"io.netty.leakDetection.level", "paranoid",
 				"junit.platform.discovery.issue.severity.critical", "INFO"
