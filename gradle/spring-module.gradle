@@ -70,7 +70,7 @@ javadoc {
 		header = project.name
 		use = true
 		links(project.ext.javadocLinks)
-		setOutputLevel(JavadocOutputLevel.QUIET)
+		outputLevel.set(JavadocOutputLevel.QUIET)
 		// Check for 'syntax' during linting. Note that the global
 		// 'framework-api:javadoc' task checks for 'reference' in addition
 		// to 'syntax'.
