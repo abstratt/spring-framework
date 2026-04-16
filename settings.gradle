@@ -3,7 +3,11 @@ plugins {
 }
 
 include "spring-aop"
-include "spring-aspects"
+// spring-aspects excluded from this migration build: the io.freefair.aspectj
+// plugin (8.13.1) is not compatible with Gradle 10's Provider API build — its
+// AspectjCompile task inherits AbstractCompile.getClasspath(), which is now
+// abstract and returns ConfigurableFileCollection. See MIGRATION_NOTES.md.
+// include "spring-aspects"
 include "spring-beans"
 include "spring-context"
 include "spring-context-indexer"
