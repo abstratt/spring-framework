@@ -38,6 +38,20 @@ javadoc {
 	enabled = false
 }
 
+// spring-aspects is excluded from this migration build (see MIGRATION_NOTES.md),
+// so the two docs snippets that depend on org.springframework.context.annotation.aspectj
+// cannot compile. Exclude them from the Java and Kotlin source sets.
+sourceSets {
+	main {
+		java {
+			exclude "org/springframework/docs/core/aop/aopatconfigurable/**"
+		}
+		kotlin {
+			exclude "org/springframework/docs/core/aop/aopatconfigurable/**"
+		}
+	}
+}
+
 repositories {
 	maven {
 		url = "https://repo.spring.io/release"
