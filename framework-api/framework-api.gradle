@@ -20,7 +20,7 @@ dependencies {
 	}
 }
 
-def springAspectsOutput = project(":spring-aspects").sourceSets.main.output
+def springAspectsOutput = findProject(":spring-aspects") != null ? project(":spring-aspects").sourceSets.main.output : project.files()
 javadoc {
 	javadocTool.set(javaToolchains.javadocToolFor({
 		languageVersion = JavaLanguageVersion.of(25)

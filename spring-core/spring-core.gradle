@@ -139,7 +139,7 @@ test {
 	// https://github.com/reactor/BlockHound/issues/33
 	jvmArgs.addAll([
 		"-XX:+AllowRedefinitionToAddDeleteMethods"
-	]
+	])
 }
 
 sourcesJar {

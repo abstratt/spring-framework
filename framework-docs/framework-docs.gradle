@@ -55,7 +55,7 @@ tasks.withType(KotlinCompilationTask.class).configureEach {
 }
 
 dependencies {
-	implementation(project(":spring-aspects"))
+	if (findProject(":spring-aspects")) implementation(project(":spring-aspects"))
 	implementation(project(":spring-context"))
 	implementation(project(":spring-context-support"))
 	implementation(project(":spring-core-test"))

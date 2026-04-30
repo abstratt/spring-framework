@@ -131,7 +131,7 @@ public class ShadowSource extends DefaultTask {
 		for (Relocation relocation : this.relocations) {
 			path = relocation.relocatePath(path);
 		}
-		details.getPath().set(path);
+		details.setPath(path);
 	}
 
 	private String transformContent(String content) {
