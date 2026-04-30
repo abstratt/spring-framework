@@ -113,7 +113,7 @@ public abstract class MultiReleaseExtension {
 			ConfigurableFileCollection testClassesDirs = objects.fileCollection();
 			testClassesDirs.from(testSourceSet.getOutput());
 			testClassesDirs.from(sharedTestSourceSet.getOutput());
-			test.setTestClassesDirs(testClassesDirs);
+			test.getTestClassesDirs().setFrom(testClassesDirs);
 			ConfigurableFileCollection classpath = objects.fileCollection();
 			// must put the MRJar first on classpath
 			classpath.from(tasks.named("jar"));
@@ -123,7 +123,7 @@ public abstract class MultiReleaseExtension {
 
 			// then we add the shared tests
 			classpath.from(sharedTestSourceSet.getRuntimeClasspath());
-			test.setClasspath(classpath);
+			test.getClasspath().setFrom(classpath);
 		});
 		return testTask;
 	}
