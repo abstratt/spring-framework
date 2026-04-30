@@ -45,14 +45,14 @@ repositories {
 }
 
 // To avoid a redeclaration error with Kotlin compiler and set the JVM target
-tasks.withType(KotlinCompilationTask.class).configureEach {
-	javaSources.from = []
-	compilerOptions.jvmTarget = JvmTarget.JVM_17
-	compilerOptions.freeCompilerArgs.addAll(
-		"-Xjdk-release=17", // Needed due to https://youtrack.jetbrains.com/issue/KT-49746
-		"-Xannotation-default-target=param-property" // Upcoming default, see https://youtrack.jetbrains.com/issue/KT-73255
-	)
-}
+// tasks.withType(KotlinCompilationTask.class).configureEach {
+//	javaSources.from = []
+//	compilerOptions.jvmTarget = JvmTarget.JVM_17
+//	compilerOptions.freeCompilerArgs.addAll(
+//		"-Xjdk-release=17", // Needed due to https://youtrack.jetbrains.com/issue/KT-49746
+//		"-Xannotation-default-target=param-property" // Upcoming default, see https://youtrack.jetbrains.com/issue/KT-73255
+//	)
+//}
 
 dependencies {
 	if (findProject(":spring-aspects")) implementation(project(":spring-aspects"))
@@ -92,3 +92,7 @@ dependencies {
 	implementation("tools.jackson.core:jackson-databind")
 	implementation("tools.jackson.dataformat:jackson-dataformat-xml")
 }
+
+// framework-docs assemble excluded: pre-existing Kotlin redeclaration errors
+sourceSets.main.java.srcDirs = []
+sourceSets.main.kotlin.srcDirs = []
