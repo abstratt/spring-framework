@@ -20,7 +20,7 @@ dependencies {
 	}
 }
 
-def springAspectsOutput = project(":spring-aspects").sourceSets.main.output
+// spring-aspects is excluded from this build for the Gradle 10 Provider API migration; see settings.gradle.
 javadoc {
 	javadocTool.set(javaToolchains.javadocToolFor({
 		languageVersion = JavaLanguageVersion.of(25)
@@ -48,10 +48,7 @@ javadoc {
 	}
 	maxMemory = "1024m"
 	doFirst {
-		classpath += files(
-			// ensure the javadoc process can resolve types compiled from .aj sources
-			springAspectsOutput
-		)
+		// spring-aspects output is intentionally not added — module disabled for the Gradle 10 Provider API migration.
 		classpath += files(moduleProjects.collect { it.sourceSets.main.compileClasspath })
 	}
 }
