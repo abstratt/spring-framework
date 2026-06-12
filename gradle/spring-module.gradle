@@ -17,6 +17,7 @@ dependencies {
 
 jmh {
 	duplicateClassesStrategy = DuplicatesStrategy.EXCLUDE
+	includeTests = false
 }
 
 tasks.findByName("processJmhResources").configure {

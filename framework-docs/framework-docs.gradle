@@ -55,7 +55,8 @@ tasks.withType(KotlinCompilationTask.class).configureEach {
 }
 
 dependencies {
-	implementation(project(":spring-aspects"))
+	// :spring-aspects excluded for the Gradle 10 migration (freefair aspectj plugin incompatibility) — see settings.gradle
+	//implementation(project(":spring-aspects"))
 	implementation(project(":spring-context"))
 	implementation(project(":spring-context-support"))
 	implementation(project(":spring-core-test"))
