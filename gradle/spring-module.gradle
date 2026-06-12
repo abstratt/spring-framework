@@ -17,6 +17,7 @@ dependencies {
 
 jmh {
 	duplicateClassesStrategy = DuplicatesStrategy.EXCLUDE
+	includeTests = false
 }
 
 tasks.findByName("processJmhResources").configure {
@@ -70,7 +71,7 @@ javadoc {
 		header = project.name
 		use = true
 		links(project.ext.javadocLinks)
-		setOutputLevel(JavadocOutputLevel.QUIET)
+		getOutputLevel().set(JavadocOutputLevel.QUIET)
 		// Check for 'syntax' during linting. Note that the global
 		// 'framework-api:javadoc' task checks for 'reference' in addition
 		// to 'syntax'.
